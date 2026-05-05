@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Never commit secrets
+.env
+secrets.*
+
+# Build artifacts
+dist/
+*.zip

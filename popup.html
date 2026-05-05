@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageLens</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <div class="shell">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="logo" aria-label="PageLens">
+        <svg class="logo-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M6.5 7.5h9M6.5 11h7M6.5 14.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">PageLens</span>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M14 10.5A6.5 6.5 0 015.5 2a6.5 6.5 0 108.5 8.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun hidden" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.22 3.22l1.06 1.06M11.72 11.72l1.06 1.06M3.22 12.78l1.06-1.06M11.72 4.28l1.06-1.06" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" aria-label="Open settings" aria-expanded="false" aria-controls="settingsPanel" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M2.93 2.93l1.06 1.06M12.01 12.01l1.06 1.06M2.93 13.07l1.06-1.06M12.01 3.99l1.06-1.06" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Settings Panel ── -->
+    <section class="settings-panel hidden" id="settingsPanel" aria-label="Settings">
+      <div class="settings-inner">
+        <h2 class="settings-heading">Settings</h2>
+
+        <div class="field">
+          <label class="label" for="providerSelect">AI Provider</label>
+          <select id="providerSelect" class="select">
+            <option value="anthropic">Anthropic — Claude (Recommended)</option>
+            <option value="openai">OpenAI — GPT-4o mini</option>
+            <option value="gemini">Google — Gemini 2.0 Flash</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="apiKeyInput">API Key</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="apiKeyInput"
+              class="input"
+              placeholder="Paste your API key here"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="keyHint"
+            />
+            <button id="toggleKey" class="input-btn" aria-label="Show or hide API key" type="button">
+              <svg class="eye-show" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M1 7.5S3.5 3 7.5 3s6.5 4.5 6.5 4.5S13.5 12 7.5 12 1 7.5 1 7.5z" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="7.5" cy="7.5" r="2" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <svg class="eye-hide hidden" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M1 1l13 13M6.07 6.07A2 2 0 009.93 9.93M4.17 4.17C2.4 5.17 1 7.5 1 7.5S3.5 12 7.5 12c1.26 0 2.42-.38 3.33-1M6.5 3.06C6.83 3.02 7.16 3 7.5 3c4 0 6.5 4.5 6.5 4.5a13 13 0 01-1.67 2.33" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <p class="hint" id="keyHint">Stored only in <code>chrome.storage.local</code> on this device. Never sent to any server other than your chosen AI provider.</p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="summaryStyle">Summary Style</label>
+          <select id="summaryStyle" class="select">
+            <option value="detailed">Detailed — 6 bullet points</option>
+            <option value="brief">Brief — 3 bullet points</option>
+            <option value="executive">Executive — 1 paragraph</option>
+          </select>
+        </div>
+
+        <div class="settings-actions">
+          <button id="saveSettings" class="btn btn-primary btn-sm">Save Settings</button>
+          <button id="clearCacheBtn" class="btn btn-ghost btn-sm" type="button">Clear Cache</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Onboarding (no API key yet) ── -->
+    <div class="onboarding hidden" id="onboarding" role="main">
+      <div class="onboarding-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M11 13h14M11 18h10M11 23h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="onboarding-title">Welcome to PageLens</h1>
+      <p class="onboarding-desc">Add an AI API key to start summarizing any webpage in seconds.</p>
+      <button id="onboardingSetupBtn" class="btn btn-primary" type="button">Add API Key →</button>
+    </div>
+
+    <!-- ── Main View ── -->
+    <main class="main" id="mainView">
+
+      <!-- Page identity card -->
+      <div class="page-card" id="pageCard">
+        <div class="favicon-wrap" id="faviconWrap" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M4 5h6M4 7.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="page-meta">
+          <div class="page-title" id="pageTitle">Loading…</div>
+          <div class="page-host" id="pageHost"></div>
+        </div>
+      </div>
+
+      <!-- Action bar -->
+      <div class="action-bar" role="group" aria-label="Page actions">
+        <button id="summarizeBtn" class="btn btn-primary btn-stretch" type="button">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M2 3.5h11M2 7h8M2 10.5h9M2 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Summarize Page
+        </button>
+        <button id="highlightBtn" class="btn btn-secondary" title="Highlight key phrases on page" type="button" disabled aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M3.5 11.5l2-2 5-5 2 2-5 5-2 2H3.5v-2z" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M9.5 4.5l1 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-state hidden" id="loadingState" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"><div class="spinner-ring"></div></div>
+        <p class="loading-label" id="loadingLabel">Reading page content…</p>
+      </div>
+
+      <!-- Error -->
+      <div class="error-state hidden" id="errorState" role="alert" aria-live="assertive">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="error-icon" aria-hidden="true">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 6v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="10" cy="13.5" r=".75" fill="currentColor"/>
+        </svg>
+        <p class="error-msg" id="errorMsg">Something went wrong.</p>
+        <button id="retryBtn" class="btn btn-ghost btn-sm" type="button">Try again</button>
+      </div>
+
+      <!-- Summary output -->
+      <div class="summary-out hidden" id="summaryOut" aria-live="polite">
+
+        <!-- Stats row -->
+        <div class="stats-row" id="statsRow" aria-label="Page statistics">
+          <span class="stat" id="statTime"></span>
+          <span class="stat" id="statWords"></span>
+          <span class="stat badge-cached hidden" id="statCached">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <path d="M8.5 3L4 7.5 1.5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            cached
+          </span>
+        </div>
+
+        <!-- Sections rendered by JS -->
+        <div id="summaryBody"></div>
+
+        <!-- Output action bar -->
+        <div class="out-actions" role="group" aria-label="Summary actions">
+          <button id="copyBtn" class="btn btn-ghost btn-sm" type="button">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M9 4V2.5A1.5 1.5 0 007.5 1H2.5A1.5 1.5 0 001 2.5v5A1.5 1.5 0 002.5 9H4" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            Copy
+          </button>
+          <button id="clearBtn" class="btn btn-ghost btn-sm" type="button">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+              <path d="M2 2l9 9M11 2L2 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Clear
+          </button>
+          <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+              <path d="M10.5 6A4.5 4.5 0 116 1.5h2.5M8.5 0l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Re-summarize
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+  </div><!-- /.shell -->
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PageLens — Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #a78bfa;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #e0e0e0;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #f0f0f0;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: #a78bfa;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .input-row input {
+      flex: 1;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover   { opacity: 0.85; }
+    .btn:focus   { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+    .btn-primary { background: #a78bfa; color: #fff; }
+    .btn-danger  { background: #ef4444; color: #fff; }
+    .btn-ghost   { background: #2a2a2a; color: #ccc; }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 20px;
+      font-weight: 500;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #555;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .hint a {
+      color: #a78bfa;
+      text-decoration: none;
+    }
+
+    .hint a:hover { text-decoration: underline; }
+
+    .key-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #555;
+      transition: background 0.3s;
+    }
+
+    .dot.active { background: #22c55e; }
+
+    .provider-note {
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #111;
+      border-radius: 8px;
+      border-left: 3px solid #a78bfa;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">🔍 PageLens</div>
+    <p class="subtitle">API Settings — configure your AI provider below</p>
+
+    <div class="card">
+      <h2>🔑 Gemini API Key</h2>
+
+      <label for="apiKey">Your API Key</label>
+      <div class="input-row">
+        <input type="password" id="apiKey" placeholder="Paste your Gemini API key here..." />
+      </div>
+
+      <div class="key-indicator">
+        <div class="dot" id="keyDot"></div>
+        <span id="keyStatus">No key saved</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="saveBtn">Save Key</button>
+        <button class="btn btn-danger"  id="clearBtn">Clear Key</button>
+        <button class="btn btn-ghost"   id="toggleBtn">Show</button>
+      </div>
+
+      <div class="status" id="statusMsg"></div>
+
+      <div class="provider-note">
+        This key is stored locally in your browser only — it is never sent anywhere
+        except directly to Google's Gemini API from the extension's background worker.
+      </div>
+
+      <p class="hint">
+        Get your free key at
+        <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a>
+        — no credit card required on the free tier.<br/>
+        You can also set your key inside the popup by clicking the ⚙ settings icon.
+      </p>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
